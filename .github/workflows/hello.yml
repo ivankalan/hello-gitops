@@ -1,0 +1,12 @@
+name: hello
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: echo "Halo dari commit ${{ github.sha }}"
+      - run: ls -la
